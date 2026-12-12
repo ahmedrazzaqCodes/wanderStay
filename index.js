@@ -34,6 +34,10 @@ app.get("/listings" , async (req,res)=>{
     res.render("listings/index.ejs", {alllistings});
 });
 
+//New Route
+app.get("/listings/new", (req,res)=>{
+    res.render("listings/new.ejs");
+})
 
 //Show Route
 app.get("/listings/:id" ,async(req,res)=>{
@@ -41,6 +45,14 @@ app.get("/listings/:id" ,async(req,res)=>{
     const listings = await listing.findById(id);
     res.render("listings/show.ejs", {listing : listings});
 });
+
+//Create Route
+app.post("/listings" , async(req,res)=>{
+    const newListing = new listing(req.body.listing);
+    await newListing.save();
+    res.redirect("/listings");
+    console.log(newListing);
+})
 
 app.listen(8080,()=>{
     console.log("server is listening on port 8080");
