@@ -41,18 +41,6 @@ app.get("/listings/:id" ,async(req,res)=>{
     const listings = await listing.findById(id);
     res.render("listings/show.ejs", {listing : listings});
 });
-// app.get("/testlisting" ,async(req,res)=>{
-//     let sampleListing = new listing({
-//         title : "my new villa",
-//         description : "by the beach",
-//         price: 1250,
-//         location : "hyderabad",
-//         country : "india",
-//     });
-//     await sampleListing.save();
-//     console.log("sample was saved");
-//     res.send("successful code!");
-// });
 
 app.listen(8080,()=>{
     console.log("server is listening on port 8080");
