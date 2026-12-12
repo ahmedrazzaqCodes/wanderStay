@@ -20,15 +20,27 @@ async function main(){
 
 app.set("view engine" ,"ejs");
 app.set("views" ,path.join(__dirname,"views"));
+app.use(express.urlencoded({extended : true}));
+
 
 app.get( "/" ,(req,res)=>{
-    res.send("welcome, to root page");
+    res.redirect("/listings");
 });
 
+
+//Index Route
 app.get("/listings" , async (req,res)=>{
     const alllistings = await listing.find({});
     res.render("listings/index.ejs", {alllistings});
-})
+});
+
+
+//Show Route
+app.get("/listings/:id" ,async(req,res)=>{
+    let {id} = req.params;
+    const listings = await listing.findById(id);
+    res.render("listings/show.ejs", {listing : listings});
+});
 // app.get("/testlisting" ,async(req,res)=>{
 //     let sampleListing = new listing({
 //         title : "my new villa",

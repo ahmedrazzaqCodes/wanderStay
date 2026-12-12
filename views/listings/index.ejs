@@ -8,7 +8,7 @@
 <body>
     <h3>All listings</h3>
     <ul>
-        <% for(listing of alllistings){ %>
+        <% for( const listing of alllistings){ %>
             <li><a href="/listings/<%= listing._id %>" ><%= listing.title %></a></li>
       <%  } %>
     </ul>    
