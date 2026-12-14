@@ -10,7 +10,7 @@
     </ul>
     <a href="/listings/<%= listing._id %>/edit">Edit your listing</a>
     <br><br>
-    <form method="post" action="/listings/<%= listing._id%>?_method=DELETE">
-        <button>Delete your listing</button>
+    <form method="post" action="/listings/<%= listing._id%>?_method=DELETE" onsubmit="return confirm('Are you sure you want to delete this listing?')">
+        <button type="submit">Delete your listing</button>
     </form>
 </body>
