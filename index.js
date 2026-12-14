@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const listing = require("./models/listing.js");
 const path = require("path");
 const methodOverride = require("method-override");
-
+const ejsmate = require("ejs-mate");
 
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay"
@@ -23,6 +23,9 @@ app.set("view engine" ,"ejs");
 app.set("views" ,path.join(__dirname,"views"));
 app.use(express.urlencoded({extended : true}));
 app.use(methodOverride("_method"));
+app.engine('ejs', ejsmate);
+app.use(express.static(path.join(__dirname,"/public")));
+
 
 
 app.get( "/" ,(req,res)=>{
@@ -39,7 +42,7 @@ app.get("/listings" , async (req,res)=>{
 //New Route
 app.get("/listings/new", (req,res)=>{
     res.render("listings/new.ejs");
-})
+});
 
 //Show Route
 app.get("/listings/:id" ,async(req,res)=>{
@@ -53,6 +56,7 @@ app.post("/listings" , async(req,res)=>{
     const newListing = new listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
+    console.log("New listing is added")
     console.log(newListing);
 });
 
@@ -77,6 +81,7 @@ app.put("/listings/:id" ,async(req,res)=>{
 app.delete("/listings/:id" ,async(req,res)=>{
     let {id} = req.params;
     const deletedListing = await listing.findByIdAndDelete(id);
+    console.log("One listing is deleted")
     console.log(deletedListing);
     res.redirect("/listings");
 });
