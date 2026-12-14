@@ -1,11 +1,11 @@
 <% layout('/layouts/boilerplate') -%>
 <body>
-    <h3>All listings</h3>
-    <form method="get" action="/listings/new">
+    <!-- <form method="get" action="/listings/new">
         <button>Create a new listing</button>
-    </form>
+    </form> -->
     <ul>
         <% for( const listing of alllistings){ %>
+            <li><a href="/listings/<%= listing._id %>" ><%= listing.title %></a></li>
             <li><a href="/listings/<%= listing._id %>" ><%= listing.title %></a></li>
       <%  } %>
     </ul>    

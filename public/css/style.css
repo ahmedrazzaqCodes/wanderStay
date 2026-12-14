@@ -1,3 +1,26 @@
-body{
-    background-color: #F7F7F7;;
+/* navbar */
+.fa-compass {
+  color: #fe424d;
+  font-size: 2rem;
 }
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.navbar {
+  height: 5rem;
+  
+}
+
+.nav-link {
+  color: #222222 !important;
+}
+
+/* body */
+/* body {
+  padding-top: 80px;
+} */
