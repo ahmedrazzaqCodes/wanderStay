@@ -1,5 +1,4 @@
 <% layout('/layouts/boilerplate') -%>
-<body>
     <!-- <form method="get" action="/listings/new">
         <button>Create a new listing</button>
     </form> -->
@@ -9,6 +8,7 @@
     <div class="listing-col">
         <div class="card">
 <img src="<%= listing.image.url  %>" class="card-img-top" alt="listing_image">
+<div class="card-img-overlay">show details</div>
 <div class="card-body">
 <p class="card-text">
     <b><%= listing.title %></b> <br>
@@ -20,4 +20,4 @@
 </a>
 <%  } %>  
     </div>
-</body>
+
