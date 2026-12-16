@@ -1,19 +1,54 @@
 <% layout('/layouts/boilerplate') -%>
 <body>
-    <h3>create your listing</h3>
-    <form method="post" action="/listings">
-        <input name="listing[title]" placeholder="Enter your title" type="text">
-        <br> <br>
-        <textarea name="listing[description]" placeholder="Enter your description" type="text"></textarea>
-        <br> <br>
-        <input name="listing[price]" placeholder="Enter your price" type="number">
-        <br> <br>
-        <input name="listing[image][url]" placeholder="Enter your image link/URL" type="text">
-        <br> <br>
-        <input name="listing[location]" placeholder="Enter your location" type="text">
-        <br> <br>
-        <input name="listing[country]" placeholder="Enter your country" type="text">
-        <br> <br>
-        <button>Add</button>
-    </form>
+  <h3>create your listing</h3>
+  <form method="post" action="/listings">
+    <div>
+      <lable for="title" class="form-label">Title</lable>
+      <input
+        name="listing [title]"
+        placeholder="enter title"
+        type="text"
+        class="form-control"
+      />
+    </div>
+    <div>
+      <lable for="description" class="form-label">Description</lable>
+      <textarea
+        name="listing[description]"
+        placeholder="Enter your description"
+        type="text"
+      ></textarea>
+    </div>
+     <div>
+      <lable for="price" class="form-label">Price</lable>
+      <input
+        name="listing[price]" placeholder="Enter your price" type="number"
+      />
+    </div>
+    <div>
+      <lable for="image" class="form-label">Image</lable>
+      <input
+        name="listing[image][url]"
+      placeholder="Enter your image link/URL"
+      type="text"
+      />
+    </div>
+    <div>
+      <lable for="location" class="form-label">Location</lable>
+      <input
+        name="listing[location]"
+      placeholder="Enter your location"
+      type="text"
+      />
+    </div>
+    <div>
+      <lable for="country" class="form-label">Country</lable>
+      <input
+         name="listing[country]"
+      placeholder="Enter your country"
+      type="text"
+      />
+    </div>
+    <button>Add</button>
+  </form>
 </body>
