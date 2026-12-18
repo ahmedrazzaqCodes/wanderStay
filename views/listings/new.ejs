@@ -1,54 +1,66 @@
 <% layout('/layouts/boilerplate') -%>
-<body>
-  <h3>create your listing</h3>
+<div class="row">
+  <div class="col-8 offset-2">
+  <h3>Create your listing</h3>
   <form method="post" action="/listings">
-    <div>
+    <div class="mb-3">
       <lable for="title" class="form-label">Title</lable>
       <input
         name="listing [title]"
-        placeholder="enter title"
+        placeholder="Enter title"
         type="text"
         class="form-control"
       />
     </div>
-    <div>
+    <div class="mb-3">
       <lable for="description" class="form-label">Description</lable>
       <textarea
         name="listing[description]"
         placeholder="Enter your description"
         type="text"
+        class="form-control"
       ></textarea>
     </div>
-     <div>
+    <div class="row" >
+      <div class="mb-3 col-12 lg:col-4">
       <lable for="price" class="form-label">Price</lable>
       <input
-        name="listing[price]" placeholder="Enter your price" type="number"
+        name="listing[price]"
+        placeholder="Enter your price"
+        type="number"
+        class="form-control"
       />
     </div>
-    <div>
+    <div class="mb-3 col-12 lg:col-8">
+      <lable for="country" class="form-label">Country</lable>
+      <input
+        name="listing[country]"
+        placeholder="Enter your country"
+        type="text"
+        class="form-control"
+      />
+    </div>
+    </div>
+    
+    <div class="mb-3">
       <lable for="image" class="form-label">Image</lable>
       <input
         name="listing[image][url]"
-      placeholder="Enter your image link/URL"
-      type="text"
+        placeholder="Enter your image link/URL"
+        type="text"
+        class="form-control"
       />
     </div>
-    <div>
+    <div class="mb-3">
       <lable for="location" class="form-label">Location</lable>
       <input
         name="listing[location]"
-      placeholder="Enter your location"
-      type="text"
+        placeholder="Enter your location"
+        type="text"
+        class="form-control"
       />
     </div>
-    <div>
-      <lable for="country" class="form-label">Country</lable>
-      <input
-         name="listing[country]"
-      placeholder="Enter your country"
-      type="text"
-      />
-    </div>
-    <button>Add</button>
+    <button type="submit" class="btn-solid theme-inverse">Add</button>
   </form>
-</body>
+  </div>
+</div>
