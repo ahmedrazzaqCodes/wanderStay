@@ -1,3 +1,13 @@
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container {
+  flex: 1;
+}
+
 /* navbar */
 .fa-compass {
   color: #fe424d;
@@ -81,10 +91,10 @@ body {
 }
 
 .card-body {
-    padding: 0 !important;
-    padding-top: 0.5rem !important;
-    border: none !important;
-    box-shadow: none !important;
+  padding: 0 !important;
+  padding-top: 0.5rem !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .card-text {
@@ -114,23 +124,29 @@ body {
   }
 }
 
-
-.listing-link{
-    text-decoration: none;
+.listing-link {
+  text-decoration: none;
 }
 
-
 .listing-link {
-    --bs-link-decoration: none;
-    text-decoration: none !important;
+  --bs-link-decoration: none;
+  text-decoration: none !important;
 }
 
 /* card effects */
-.card-img-overlay{
+.card-img-overlay {
   opacity: 0;
 }
 
-.card-img-overlay:hover{
+.card-img-overlay:hover {
   opacity: 0.1;
   background: white;
+}
+
+
+/* new page */
+
+.add-btnn{
+  background-color: #fe424d !important;
+  border: none !important;
 }
