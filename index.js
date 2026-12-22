@@ -104,12 +104,12 @@ app.delete(
 );
 
 app.all("/{*splat}", (req, res, next) => {
-  next(new expressError(404, "Page not found!"));
+  next(new expressError(404, "Page not found !"));
 });
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!" } = err;
-  res.status(statusCode).send(message);
+  res.status(statusCode).render("Error.ejs", {message})
 });
 
 app.listen(8080, () => {
