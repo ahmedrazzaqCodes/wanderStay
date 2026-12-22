@@ -175,3 +175,57 @@ body {
 .btns{
   display: flex;
 }
+
+/* Mobile responsive show page */
+
+@media (max-width: 767px) {
+
+  .listing-details .col-8,
+  .listing-details .show-card {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .listing-details .show-img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .listing-details .card-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .listing-details .card-text b {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .listing-details .show-card {
+    margin-bottom: 0.5rem;
+  }
+
+  .listing-details .btns {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .listing-details .btns a,
+  .listing-details .btns form {
+    flex: 1;
+    margin-inline: 0;
+  }
+
+  .listing-details .btns a,
+  .listing-details .btns button {
+    width: 100%;
+    margin-inline: 0;
+    min-height: 45px;
+    border-radius: 0.7rem;
+  }
+}

@@ -47,7 +47,7 @@ app.get("/listings/:id", async (req, res) => {
   res.render("listings/show.ejs", { listing: listings });
 });
 
-//Create Route
+//Create Route  
 app.post("/listings", async (req, res) => {
   const newListing = new listing(req.body.listing);
   await newListing.save();
@@ -74,7 +74,7 @@ app.put("/listings/:id", async (req, res) => {
 app.delete("/listings/:id", async (req, res) => {
   let { id } = req.params;
   const deletedListing = await listing.findByIdAndDelete(id);
-  console.log("One listing is deleted");
+  console.log("One listing is deleted from DB");
   console.log(deletedListing);
   res.redirect("/listings");
 });

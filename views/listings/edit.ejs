@@ -12,38 +12,34 @@
           class="form-control"
         />
       </div>
-
       <div class="mb-3">
         <lable for="description" class="form-label">Description</lable>
         <textarea class="form-control" name="listing[description]">
 <%= listing.description %></textarea
         >
+      </div>
+      <div class="row">
+        <div class="mb-3 col-12 lg:col-4">
+          <lable for="price" class="form-label">Price</lable>
+          <input
+            name="listing[price]"
+            value="<%= listing.price %>"
+            type="number"
+            class="form-control"
+          />
         </div>
 
-      <div class="row">
-      <div class="mb-3 col-12 lg:col-4">
-        <lable for="price" class="form-label">Price</lable>
-        <input
-          name="listing[price]"
-          value="<%= listing.price %>"
-          type="number"
-          class="form-control"
-        />
+        <div class="mb-3 col-12 lg:col-8">
+          <lable for="country" class="form-label">Country</lable>
+          <input
+            name="listing[country]"
+            value="<%= listing.country %>"
+            type="text"
+            class="form-control"
+          />
+        </div>
       </div>
-
-      <div class="mb-3 col-12 lg:col-8">
-        <lable for="country" class="form-label">Country</lable>
-        <input
-          name="listing[country]"
-          value="<%= listing.country %>"
-          type="text"
-          class="form-control"
-        />
-      </div>
-      </div>
-      
-
-      <br> <br>
+      <br />
       <div class="mb-3">
         <lable for="image" class="form-label">Image link</lable>
         <input
@@ -53,7 +49,6 @@
           class="form-control"
         />
       </div>
-
       <div class="mb-3">
         <lable for="location" class="form-label">Location</lable>
         <input
