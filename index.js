@@ -5,6 +5,8 @@ const listing = require("./models/listing.js");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsmate = require("ejs-mate");
+const wrapAsync = require("./utils/wrapAsync.js");
+const expressError = require("./utils/expressError.js");
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
@@ -30,10 +32,10 @@ app.get("/", (req, res) => {
 });
 
 //Index Route
-app.get("/listings", async (req, res) => {
+app.get("/listings",wrapAsync( async (req, res) => {
   const alllistings = await listing.find({});
   res.render("listings/index.ejs", { alllistings });
-});
+}));
 
 //New Route
 app.get("/listings/new", (req, res) => {
@@ -41,42 +43,52 @@ app.get("/listings/new", (req, res) => {
 });
 
 //Show Route
-app.get("/listings/:id", async (req, res) => {
+app.get("/listings/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   const listings = await listing.findById(id);
   res.render("listings/show.ejs", { listing: listings });
-});
+}));
 
-//Create Route  
-app.post("/listings", async (req, res) => {
-  const newListing = new listing(req.body.listing);
-  await newListing.save();
-  res.redirect("/listings");
-  console.log("New listing is added");
-  console.log(newListing);
-});
+//Create Route
+app.post(
+  "/listings",
+  wrapAsync(async (req, res, next) => {
+    const newListing = new listing(req.body.listing);
+    await newListing.save();
+    res.redirect("/listings");
+  }),
+);
 
 //Edit Route
-app.get("/listings/:id/edit", async (req, res) => {
+app.get("/listings/:id/edit",wrapAsync( async (req, res) => {
   let { id } = req.params;
   const listings = await listing.findById(id);
   res.render("listings/edit.ejs", { listing: listings });
-});
+}));
 
 //Update Route
-app.put("/listings/:id", async (req, res) => {
+app.put("/listings/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   await listing.findByIdAndUpdate(id, { ...req.body.listing });
   res.redirect(`/listings/${id}`);
-});
+}));
 
 //Delete Route
-app.delete("/listings/:id", async (req, res) => {
+app.delete("/listings/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   const deletedListing = await listing.findByIdAndDelete(id);
   console.log("One listing is deleted from DB");
   console.log(deletedListing);
   res.redirect("/listings");
+}));
+
+app.all("/{*splat}", (req, res, next)=>{
+  next(new expressError(404, "Page not found!"));
+})
+
+app.use((err, req, res, next) => {
+  let {statusCode, message} = err;
+  res.status(statusCode).send(message);
 });
 
 app.listen(8080, () => {
