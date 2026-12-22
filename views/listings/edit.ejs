@@ -2,7 +2,13 @@
 <div class="row mt-3">
   <div class="col-8 offset-2">
     <h3>Edit your listing:</h3>
-    <form method="post" action="/listings/<%= listing._id %>?_method=PUT">
+    <form
+      method="post"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      class="needs-validation"
+      novalidate
+      data-bs-validate="valid"
+    >
       <div class="mb-3">
         <lable for="title" class="form-label">Title</lable>
         <input
@@ -10,13 +16,16 @@
           value="<%= listing.title %>"
           type="text"
           class="form-control"
+          required
         />
+        <div class="valid-feedback">Title looks good!</div>
       </div>
       <div class="mb-3">
         <lable for="description" class="form-label">Description</lable>
-        <textarea class="form-control" name="listing[description]">
+        <textarea class="form-control" required name="listing[description] ">
 <%= listing.description %></textarea
         >
+        <div class="invalid-feedback">Please enter a short description</div>
       </div>
       <div class="row">
         <div class="mb-3 col-12 lg:col-4">
@@ -26,7 +35,9 @@
             value="<%= listing.price %>"
             type="number"
             class="form-control"
+            required
           />
+          <div class="invalid-feedback">Price should be valid</div>
         </div>
 
         <div class="mb-3 col-12 lg:col-8">
@@ -36,7 +47,9 @@
             value="<%= listing.country %>"
             type="text"
             class="form-control"
+            required
           />
+          <div class="invalid-feedback">Country should be valid</div>
         </div>
       </div>
       <br />
@@ -47,7 +60,9 @@
           value="<%= listing.image.url %>"
           type="text"
           class="form-control"
+          required
         />
+        <div class="invalid-feedback">Please enter a valid image link/URL </div>
       </div>
       <div class="mb-3">
         <lable for="location" class="form-label">Location</lable>
@@ -56,7 +71,9 @@
           value="<%= listing.location %>"
           type="text"
           class="form-control"
+          required
         />
+        <div class="invalid-feedback">Location should be valid</div>
       </div>
 
       <button type="submit" class="btn-solid theme-inverse edit-btnn mt-3">
@@ -65,3 +82,4 @@
     </form>
   </div>
 </div>
+<script src="/js/script.js"></script>

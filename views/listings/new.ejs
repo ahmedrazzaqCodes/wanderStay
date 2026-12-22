@@ -14,7 +14,6 @@
            type="text"
            class="form-control pe-9"
            required>
-
     <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
       <i class="fa-solid fa-circle-exclamation"></i>
     </span>
@@ -22,8 +21,9 @@
     <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
       <i class="fa-solid fa-check"></i>
     </span>
-
+    <div class="valid-feedback">Title looks good!</div>
   </div>
+  
       </div>
       <div class="mb-3">
         <lable for="description" class="form-label">Description</lable>
@@ -42,6 +42,7 @@
     <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
       <i class="fa-solid fa-check"></i>
     </span>
+    <div class="invalid-feedback">Please enter a short description</div>
   </div>
       </div>
       <div class="row">
@@ -65,6 +66,7 @@
       <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
         <i class="fa-solid fa-check"></i>
       </span>
+      <div class="invalid-feedback">Price should be valid</div>
     </div>
         </div>
         <div class="mb-3 col-12 lg:col-8">
@@ -85,21 +87,21 @@
       <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
         <i class="fa-solid fa-check"></i>
       </span>
+      <div class="invalid-feedback">Country should be valid</div>
     </div>
         </div>
       </div>
 
       <div class="mb-3">
-        <lable for="image" class="form-label">Image</lable>
+        <lable for="image" class="form-label">Image</span></lable>
          <div class="position-relative">
     <input
       name="listing[image][url]"
       id="image"
-      placeholder="Enter your image link/URL"
+      placeholder="Enter image URL or leave blank for default image"
       type="text"
       class="form-control pe-9"
     />
-
     <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
       <i class="fa-solid fa-check"></i>
     </span>
@@ -124,6 +126,7 @@
     <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
       <i class="fa-solid fa-check"></i>
     </span>
+    <div class="invalid-feedback">Location should be valid</div>
   </div>
       </div>
       <br />
