@@ -4,62 +4,127 @@
     <br />
     <br />
     <h3>Create your listing</h3>
-    <form method="post" action="/listings">
+    <form method="post" action="/listings" class="needs-validation" novalidate data-bs-validate="valid">
       <div class="mb-3">
         <lable for="title" class="form-label">Title</lable>
-        <input
-          name="listing[title]"
-          placeholder="Add a catchy title"
-          type="text"
-          class="form-control"
-        />
+         <div class="position-relative">
+    <input name="listing[title]"
+           id="title"
+           placeholder="Enter title"
+           type="text"
+           class="form-control pe-9"
+           required>
+
+    <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </span>
+
+    <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-check"></i>
+    </span>
+
+  </div>
       </div>
       <div class="mb-3">
         <lable for="description" class="form-label">Description</lable>
-        <textarea
-          name="listing[description]"
-          type="text"
-          class="form-control"
-        ></textarea>
+        <div class="position-relative">
+    <textarea
+      name="listing[description]"
+      id="description"
+      class="form-control pe-9"
+      required
+    ></textarea>
+
+    <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </span>
+
+    <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-check"></i>
+    </span>
+  </div>
       </div>
       <div class="row">
         <div class="mb-3 col-12 lg:col-4">
           <lable for="price" class="form-label">Price</lable>
-          <input
-            name="listing[price]"
-            placeholder="1200"
-            type="number"
-            class="form-control"
-          />
+           <div class="position-relative">
+      <input
+        name="listing[price]"
+        id="price"
+        placeholder="1200"
+        type="number"
+        min="0"
+        class="form-control pe-9"
+        required
+      />
+
+      <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </span>
+
+      <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+        <i class="fa-solid fa-check"></i>
+      </span>
+    </div>
         </div>
         <div class="mb-3 col-12 lg:col-8">
           <lable for="country" class="form-label">Country</lable>
-          <input
-            name="listing[country]"
-            placeholder="India"
-            type="text"
-            class="form-control"
-          />
+          <div class="position-relative">
+      <input
+        name="listing[country]"
+        id="country"
+        placeholder="India"
+        type="text"
+        class="form-control pe-9"
+        required
+      />
+      <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </span>
+
+      <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+        <i class="fa-solid fa-check"></i>
+      </span>
+    </div>
         </div>
       </div>
 
       <div class="mb-3">
         <lable for="image" class="form-label">Image</lable>
-        <input
-          name="listing[image][url]"
-          placeholder="Enter your image link/URL"
-          type="text"
-          class="form-control"
-        />
+         <div class="position-relative">
+    <input
+      name="listing[image][url]"
+      id="image"
+      placeholder="Enter your image link/URL"
+      type="text"
+      class="form-control pe-9"
+    />
+
+    <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-check"></i>
+    </span>
+  </div>
       </div>
       <div class="mb-3">
         <lable for="location" class="form-label">Location</lable>
-        <input
-          name="listing[location]"
-          placeholder="Hyderabad,Telangana"
-          type="text"
-          class="form-control"
-        />
+         <div class="position-relative">
+    <input
+      name="listing[location]"
+      id="location"
+      placeholder="Hyderabad, Telangana"
+      type="text"
+      class="form-control pe-9"
+      required
+    />
+
+    <span class="invalid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </span>
+
+    <span class="valid-feedback position-absolute top-50 end-0 translate-middle-y w-auto me-3 pe-none">
+      <i class="fa-solid fa-check"></i>
+    </span>
+  </div>
       </div>
       <br />
       <button type="submit" class="btn-solid theme-inverse add-btnn mt-3">

@@ -30,7 +30,6 @@ body {
   color: #222222 !important;
 }
 
-
 /* footer */
 .f-info-links {
   gap: 0.5rem;
@@ -140,24 +139,23 @@ body {
   background: white;
 }
 
-
 /* new page */
 
-.add-btnn{
+.add-btnn {
   background-color: #fe424d !important;
   border: none !important;
 }
 
 /* edit page */
 
-.edit-btnn{
+.edit-btnn {
   background-color: #fe424d !important;
   border: none !important;
 }
 
 /* show page */
 
-.show-card{
+.show-card {
   border-radius: 0 !important;
   overflow: visible !important;
   padding-left: 0;
@@ -168,18 +166,17 @@ body {
   height: 30vh;
 } */
 
-.show-card .card-body{
+.show-card .card-body {
   padding-bottom: 1rem !important;
 }
 
-.btns{
+.btns {
   display: flex;
 }
 
 /* Mobile responsive show page */
 
 @media (max-width: 767px) {
-
   .listing-details .col-8,
   .listing-details .show-card {
     width: 100%;
@@ -226,6 +223,6 @@ body {
     width: 100%;
     margin-inline: 0;
     min-height: 45px;
-    border-radius: 0.7rem;
+    border-radius: 0.8rem;
   }
 }
