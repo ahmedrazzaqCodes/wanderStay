@@ -32,10 +32,13 @@ app.get("/", (req, res) => {
 });
 
 //Index Route
-app.get("/listings",wrapAsync( async (req, res) => {
-  const alllistings = await listing.find({});
-  res.render("listings/index.ejs", { alllistings });
-}));
+app.get(
+  "/listings",
+  wrapAsync(async (req, res) => {
+    const alllistings = await listing.find({});
+    res.render("listings/index.ejs", { alllistings });
+  }),
+);
 
 //New Route
 app.get("/listings/new", (req, res) => {
@@ -43,16 +46,22 @@ app.get("/listings/new", (req, res) => {
 });
 
 //Show Route
-app.get("/listings/:id",wrapAsync( async (req, res) => {
-  let { id } = req.params;
-  const listings = await listing.findById(id);
-  res.render("listings/show.ejs", { listing: listings });
-}));
+app.get(
+  "/listings/:id",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    const listings = await listing.findById(id);
+    res.render("listings/show.ejs", { listing: listings });
+  }),
+);
 
 //Create Route
 app.post(
   "/listings",
   wrapAsync(async (req, res, next) => {
+    if (!req.body.listing) {
+      throw new expressError(400, "Send valid data for listing!");
+    }
     const newListing = new listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
@@ -60,34 +69,46 @@ app.post(
 );
 
 //Edit Route
-app.get("/listings/:id/edit",wrapAsync( async (req, res) => {
-  let { id } = req.params;
-  const listings = await listing.findById(id);
-  res.render("listings/edit.ejs", { listing: listings });
-}));
+app.get(
+  "/listings/:id/edit",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    const listings = await listing.findById(id);
+    res.render("listings/edit.ejs", { listing: listings });
+  }),
+);
 
 //Update Route
-app.put("/listings/:id",wrapAsync( async (req, res) => {
-  let { id } = req.params;
-  await listing.findByIdAndUpdate(id, { ...req.body.listing });
-  res.redirect(`/listings/${id}`);
-}));
+app.put(
+  "/listings/:id",
+  wrapAsync(async (req, res) => {
+    if (!req.body.listing) {
+      throw new expressError(400, "Send valid data for listing!");
+    }
+    let { id } = req.params;
+    await listing.findByIdAndUpdate(id, { ...req.body.listing });
+    res.redirect(`/listings/${id}`);
+  }),
+);
 
 //Delete Route
-app.delete("/listings/:id",wrapAsync( async (req, res) => {
-  let { id } = req.params;
-  const deletedListing = await listing.findByIdAndDelete(id);
-  console.log("One listing is deleted from DB");
-  console.log(deletedListing);
-  res.redirect("/listings");
-}));
+app.delete(
+  "/listings/:id",
+  wrapAsync(async (req, res) => {
+    let { id } = req.params;
+    const deletedListing = await listing.findByIdAndDelete(id);
+    console.log("One listing is deleted from DB");
+    console.log(deletedListing);
+    res.redirect("/listings");
+  }),
+);
 
-app.all("/{*splat}", (req, res, next)=>{
+app.all("/{*splat}", (req, res, next) => {
   next(new expressError(404, "Page not found!"));
-})
+});
 
 app.use((err, req, res, next) => {
-  let {statusCode, message} = err;
+  let { statusCode = 500, message = "Something went wrong!" } = err;
   res.status(statusCode).send(message);
 });
 
