@@ -95,6 +95,7 @@ body {
 
 .card-text {
   font-weight: 400 !important;
+  margin-top: 5px !important;
 }
 
 .listing-grid {
@@ -160,6 +161,7 @@ body {
   overflow: visible !important;
   padding-left: 0;
   padding-right: 0;
+  margin-bottom: 0 !important
 }
 
 /* .show-img{

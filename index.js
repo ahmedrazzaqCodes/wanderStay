@@ -7,6 +7,7 @@ const methodOverride = require("method-override");
 const ejsmate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const expressError = require("./utils/expressError.js");
+const { listingSchema } = require("./schema.js")
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
@@ -59,9 +60,12 @@ app.get(
 app.post(
   "/listings",
   wrapAsync(async (req, res, next) => {
-    if (!req.body.listing) {
-      throw new expressError(400, "Send valid data for listing!");
-    }
+    const result = listingSchema.validate(req.body);
+    console.log("A new listing is added!");
+    console.log(result);
+    if(result.error){
+      throw new expressError(400,result.error.message);
+    } 
     const newListing = new listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
