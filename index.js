@@ -28,6 +28,18 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsmate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+
+//validation schema(middleware)
+const listingValidation = (req, res, next)=>{
+  const {error} = listingSchema.validate(req.body);
+    if(error){
+      let errMsg = error.details.map((el)=>el.message).join(",");
+      throw new expressError(400, errMsg);
+    } else{
+      next();
+    }
+}
+
 app.get("/", (req, res) => {
   res.redirect("/listings");
 });
@@ -59,13 +71,8 @@ app.get(
 //Create Route
 app.post(
   "/listings",
+  listingValidation,
   wrapAsync(async (req, res, next) => {
-    const result = listingSchema.validate(req.body);
-    console.log("A new listing is added!");
-    console.log(result);
-    if(result.error){
-      throw new expressError(400,result.error.message);
-    } 
     const newListing = new listing(req.body.listing);
     await newListing.save();
     res.redirect("/listings");
@@ -85,10 +92,8 @@ app.get(
 //Update Route
 app.put(
   "/listings/:id",
+  listingValidation,
   wrapAsync(async (req, res) => {
-    if (!req.body.listing) {
-      throw new expressError(400, "Send valid data for listing!");
-    }
     let { id } = req.params;
     await listing.findByIdAndUpdate(id, { ...req.body.listing });
     res.redirect(`/listings/${id}`);
