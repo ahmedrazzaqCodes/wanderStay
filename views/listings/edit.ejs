@@ -1,15 +1,15 @@
 <% layout('/layouts/boilerplate') -%>
-<div class="row mt-3">
+<div class="row mt-4">
   <div class="col-8 offset-2">
     <h3>Edit your listing:</h3>
     <form
       method="post"
       action="/listings/<%= listing._id %>?_method=PUT"
-      class="needs-validation"
+      class="needs-validation mt-4"
       novalidate
       data-bs-validate="valid"
     >
-      <div class="mb-3">
+      <div class="mb-4">
         <lable for="title" class="form-label">Title</lable>
         <input
           name="listing[title]"
@@ -27,7 +27,7 @@
         >
         <div class="invalid-feedback">Please enter a short description</div>
       </div>
-      <div class="row">
+      <div class="row mt-4">
         <div class="mb-3 col-12 lg:col-4">
           <lable for="price" class="form-label">Price</lable>
           <input
@@ -64,7 +64,7 @@
         />
         <div class="invalid-feedback">Please enter a valid image link/URL </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5 mt-5">
         <lable for="location" class="form-label">Location</lable>
         <input
           name="listing[location]"
@@ -76,7 +76,7 @@
         <div class="invalid-feedback">Location should be valid</div>
       </div>
 
-      <button type="submit" class="btn-solid theme-inverse edit-btnn mt-3">
+      <button type="submit" class="btn-solid theme-inverse edit-btnn mt-3 mb-3">
         Edit
       </button>
     </form>
