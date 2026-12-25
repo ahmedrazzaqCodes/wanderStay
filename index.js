@@ -38,7 +38,7 @@ const listingValidation = (req, res, next)=>{
     } else{
       next();
     }
-}
+};
 
 app.get("/", (req, res) => {
   res.redirect("/listings");
