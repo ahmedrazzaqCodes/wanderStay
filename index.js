@@ -7,7 +7,7 @@ const methodOverride = require("method-override");
 const ejsmate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const expressError = require("./utils/expressError.js");
-const { listingSchema } = require("./schema.js")
+const { listingSchema } = require("./schema.js");
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
@@ -28,16 +28,15 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsmate);
 app.use(express.static(path.join(__dirname, "/public")));
 
-
 //validation schema(middleware)
-const listingValidation = (req, res, next)=>{
-  const {error} = listingSchema.validate(req.body);
-    if(error){
-      let errMsg = error.details.map((el)=>el.message).join(",");
-      throw new expressError(400, errMsg);
-    } else{
-      next();
-    }
+const listingValidation = (req, res, next) => {
+  const { error } = listingSchema.validate(req.body);
+  if (error) {
+    let errMsg = error.details.map((el) => el.message).join(",");
+    throw new expressError(400, errMsg);
+  } else {
+    next();
+  }
 };
 
 app.get("/", (req, res) => {
@@ -118,7 +117,7 @@ app.all("/{*splat}", (req, res, next) => {
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!" } = err;
-  res.status(statusCode).render("Error.ejs", {message})
+  res.status(statusCode).render("Error.ejs", { message });
 });
 
 app.listen(8080, () => {

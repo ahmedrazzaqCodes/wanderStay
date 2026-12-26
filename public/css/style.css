@@ -228,3 +228,13 @@ body {
     border-radius: 0.8rem;
   }
 }
+.btn-outline-black {
+    background-color: white !important;
+    color: black !important;
+    border: 1px solid black !important;
+}
+
+.btn-outline-black:hover {
+    background-color: black !important;
+    color: white !important;
+}
