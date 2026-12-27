@@ -7,7 +7,8 @@ const methodOverride = require("method-override");
 const ejsmate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
 const expressError = require("./utils/expressError.js");
-const { listingSchema } = require("./schema.js");
+const { listingSchema, reviewSchema } = require("./schema.js");
+const reviewListing = require("./models/reviews.js");
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
@@ -39,6 +40,16 @@ const listingValidation = (req, res, next) => {
   }
 };
 
+const reviewValidation = (req, res, next) => {
+  const { error } = reviewSchema.validate(req.body);
+  if (error) {
+    let errMsg = error.details.map((el) => el.message).join(",");
+    throw new expressError(400, errMsg);
+  } else {
+    next();
+  }
+};
+
 app.get("/", (req, res) => {
   res.redirect("/listings");
 });
@@ -62,7 +73,7 @@ app.get(
   "/listings/:id",
   wrapAsync(async (req, res) => {
     let { id } = req.params;
-    const listings = await listing.findById(id);
+    const listings = await listing.findById(id).populate("reviews");
     res.render("listings/show.ejs", { listing: listings });
   }),
 );
@@ -110,6 +121,20 @@ app.delete(
     res.redirect("/listings");
   }),
 );
+
+//Review
+//post route
+app.post("/listings/:id/reviews", reviewValidation, wrapAsync( async (req, res) => {
+  let listings = await listing.findById(req.params.id);
+  let newReview = new reviewListing(req.body.review);
+
+  listings.reviews.push(newReview);
+
+  await newReview.save();
+  await listings.save();
+  console.log("review was added!");
+  res.redirect(`/listings/${listings._id}`);
+}));
 
 app.all("/{*splat}", (req, res, next) => {
   next(new expressError(404, "Page not found !"));

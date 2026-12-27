@@ -1,22 +1,22 @@
 <% layout('/layouts/boilerplate') -%>
 <div class="row mt-3 listing-details">
     <div class="col-8 offset-3">
-    <h3> <%= listing.title %> </h3>
+    <h3><%= listing.title %> </h3>
     </div>
     <div class="card col-6 offset-3 show-card mb-0">
         <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image" />
  <div class="card-body pb-0">
- <p class="card-text"></p> 
-    <p> <%= listing.description %> </p> 
-    <p> &#8377 <%= listing.price.toLocaleString("en-IN") %> </p>
+ <p class="card-text"></p>
+    <p><%= listing.description %> </p>
+    <p> &#8377;<%= listing.price.toLocaleString("en-IN") %> </p>
      <p><%= listing.location %> </p>
-     <%= listing.country %>
+<%= listing.country %>
 
  </div>
      </div>
  <div class="btns mb-4">
   <a href="/listings/<%= listing._id %>/edit" class="btn-solid theme-inverse col-1 offset-3 edit-btnn">Edit</a>
-  <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE"> 
+  <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
   <button class="btn-solid theme-inverse offset-5">Delete</button>
   </form>
   </div>
@@ -24,7 +24,7 @@
 
 <hr>
 <div class="col-8 offset-3 mb-3">
-    <form action="">
+    <form action="/listings/<%= listing._id %>/reviews" method="post" class="needs-validation" novalidate data-bs-validate="valid">
 <h4>Leave a Review</h4>
 <div class="mb-3 mt-3">
     <label for="rating"  class="form-label">Rating</label>
@@ -33,10 +33,19 @@
 
 <div class="mb-3 mt-3">
     <label  class="form-label">comment</label>
-    <textarea name="review[comment]" id="comment" class="form-control" cols="30" rows="5"></textarea>
+    <textarea name="review[comment]" id="comment" class="form-control" required cols="30" rows="5"></textarea>
+    <div class="invalid-feedback">Please add some comments for review</div>
 </div>
 
 <button class="btn btn-outline-black">Submit</button>
+
+<hr>
+
+    <h4>All reviews</h4>
+    <% for(review of listing.reviews){ %>
+        <li><%= review.comment %> , <%= review.rating %> stars</li>
+    <% } %>
+
 
 </form>
 </div>
