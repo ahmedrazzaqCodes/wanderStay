@@ -238,3 +238,9 @@ body {
     background-color: black !important;
     color: white !important;
 }
+
+.review-card {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 8px;
+    padding: 10px;
+}

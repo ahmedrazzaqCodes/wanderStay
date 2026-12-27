@@ -123,7 +123,7 @@ app.delete(
 );
 
 //Review
-//post route
+//post review route
 app.post("/listings/:id/reviews", reviewValidation, wrapAsync( async (req, res) => {
   let listings = await listing.findById(req.params.id);
   let newReview = new reviewListing(req.body.review);
@@ -135,6 +135,14 @@ app.post("/listings/:id/reviews", reviewValidation, wrapAsync( async (req, res) 
   console.log("review was added!");
   res.redirect(`/listings/${listings._id}`);
 }));
+
+//delete review route
+app.delete("/listings/:id/reviews/:reviewId", wrapAsync(async(req, res)=>{
+  let {id, reviewId} = req.params;
+  await listing.findByIdAndUpdate(id, {$pull: {reviews: reviewId}});
+  await reviewListing.findByIdAndDelete(reviewId);
+  res.redirect(`/listings/${id}`)
+}))
 
 app.all("/{*splat}", (req, res, next) => {
   next(new expressError(404, "Page not found !"));
