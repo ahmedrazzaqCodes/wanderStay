@@ -10,6 +10,8 @@ const expressError = require("./utils/expressError.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
 const reviewListing = require("./models/reviews.js");
 
+const listings = require("./routes/listings.js");
+
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
   .then(() => {
@@ -54,73 +56,8 @@ app.get("/", (req, res) => {
   res.redirect("/listings");
 });
 
-//Index Route
-app.get(
-  "/listings",
-  wrapAsync(async (req, res) => {
-    const alllistings = await listing.find({});
-    res.render("listings/index.ejs", { alllistings });
-  }),
-);
 
-//New Route
-app.get("/listings/new", (req, res) => {
-  res.render("listings/new.ejs");
-});
-
-//Show Route
-app.get(
-  "/listings/:id",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const listings = await listing.findById(id).populate("reviews");
-    res.render("listings/show.ejs", { listing: listings });
-  }),
-);
-
-//Create Route
-app.post(
-  "/listings",
-  listingValidation,
-  wrapAsync(async (req, res, next) => {
-    const newListing = new listing(req.body.listing);
-    await newListing.save();
-    res.redirect("/listings");
-  }),
-);
-
-//Edit Route
-app.get(
-  "/listings/:id/edit",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const listings = await listing.findById(id);
-    res.render("listings/edit.ejs", { listing: listings });
-  }),
-);
-
-//Update Route
-app.put(
-  "/listings/:id",
-  listingValidation,
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    await listing.findByIdAndUpdate(id, { ...req.body.listing });
-    res.redirect(`/listings/${id}`);
-  }),
-);
-
-//Delete Route
-app.delete(
-  "/listings/:id",
-  wrapAsync(async (req, res) => {
-    let { id } = req.params;
-    const deletedListing = await listing.findByIdAndDelete(id);
-    console.log("One listing is deleted from DB");
-    console.log(deletedListing);
-    res.redirect("/listings");
-  }),
-);
+app.use("/listings", listings);
 
 //Review
 //post review route
