@@ -4,8 +4,9 @@ const listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const expressError = require("../utils/expressError.js");
 const { listingSchema, reviewSchema } = require("../schema.js");
+const cookieparser = require('cookie-parser');
 
-
+router.use(cookieparser());
 
 //validation schema(middleware)
 const listingValidation = (req, res, next) => {
@@ -22,6 +23,7 @@ const listingValidation = (req, res, next) => {
 router.get(
   "/",
   wrapAsync(async (req, res) => {
+    res.cookies("adabb", "aslkm");
     const alllistings = await listing.find({});
     res.render("listings/index.ejs", { alllistings });
   }),

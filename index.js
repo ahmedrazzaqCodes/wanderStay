@@ -5,8 +5,6 @@ const path = require("path");
 const methodOverride = require("method-override");
 const ejsmate = require("ejs-mate");
 const expressError = require("./utils/expressError.js");
-
-
 const listings = require("./routes/listings.js");
 const reviews = require("./routes/review.js");
 
