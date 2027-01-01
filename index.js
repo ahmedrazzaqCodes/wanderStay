@@ -7,6 +7,7 @@ const ejsmate = require("ejs-mate");
 const expressError = require("./utils/expressError.js");
 const listings = require("./routes/listings.js");
 const reviews = require("./routes/review.js");
+const session = require("express-session");
 
 const mongo_url = "mongodb://127.0.0.1:27017/WanderStay";
 main()
