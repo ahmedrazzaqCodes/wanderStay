@@ -29,6 +29,19 @@ app.engine("ejs", ejsmate);
 app.use(express.static(path.join(__dirname, "/public")));
 
 
+const sessionOptions = {
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 * 7,
+        httpOnly: true,
+        sameSite: "lax"
+    }
+};
+
+app.use(session(sessionOptions));
+
 app.get("/", (req, res) => {
   res.redirect("/listings");
 });
